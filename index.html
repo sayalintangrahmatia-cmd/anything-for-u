@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>buat kayiin 💌</title>
+
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      overflow-y:auto;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px 0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#ffd9e8,#fff2ea,#ffe7f1);
+      position:relative;
+    }
+
+   
+    .heart{
+      position:absolute;
+      bottom:-50px;
+      pointer-events:none;
+      opacity:.75;
+      z-index:0;
+      animation:floatHeart linear infinite;
+    }
+
+    @keyframes floatHeart{
+      0%{
+        transform:translateY(0) scale(.7);
+        opacity:0;
+      }
+
+      20%{
+        opacity:.8;
+      }
+
+      100%{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    .container{
+      width:100%;
+      max-width:430px;
+      padding:20px;
+      text-align:center;
+      position:relative;
+      z-index:10;
+      margin:auto;
+    }
+
+    
+    .title{
+      font-size:42px;
+      color:#ff5f9e;
+      font-family:'Comic Neue',cursive;
+      text-shadow:0 0 18px rgba(255,105,180,.35);
+      margin-bottom:8px;
+      min-height:60px;
+    }
+
+    .subtitle{
+      color:#ff8db7;
+      font-size:15px;
+      margin-bottom:28px;
+    }
+
+    
+    .envelope-wrapper{
+      min-height:700px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      position:relative;
+    }
+
+    .envelope{
+      position:relative;
+      width:320px;
+      height:220px;
+      cursor:pointer;
+      transition:.4s;
+      filter:drop-shadow(0 18px 35px rgba(255,105,180,.2));
+    }
+
+    .envelope:hover{
+      transform:translateY(-3px);
+    }
+
+   
+    .back{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#ffc2da;
+      border-radius:0 0 24px 24px;
+      overflow:hidden;
+    }
+
+    .back::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      border-left:160px solid transparent;
+      border-right:160px solid transparent;
+      border-top:110px solid #ff9fc4;
+    }
+
+    
+    .letter{
+      position:absolute;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      width:88%;
+      height:180px;
+      background:rgba(255,255,255,.94);
+      border-radius:24px;
+      padding:26px 22px 90px;
+      overflow-y:auto;
+      z-index:5;
+      transition:1s ease;
+      backdrop-filter:blur(12px);
+
+      box-shadow:
+      0 10px 35px rgba(255,105,180,.18),
+      inset 0 0 8px rgba(255,255,255,.5);
+    }
+
+    .letter p{
+      color:#6d4f5b;
+      font-size:16px;
+      line-height:1.55;
+      margin-bottom:10px;
+      text-align:left;
+    }
+
+    .letter::-webkit-scrollbar{
+      width:5px;
+    }
+
+    .letter::-webkit-scrollbar-thumb{
+      background:#ff9ec3;
+      border-radius:10px;
+    }
+
+    
+    .front{
+      position:absolute;
+      inset:0;
+      z-index:2;
+      pointer-events:none;
+    }
+
+    .front::before{
+      content:'';
+      position:absolute;
+      bottom:0;
+      left:0;
+      border-left:160px solid #ffb5d0;
+      border-top:110px solid transparent;
+      border-bottom:110px solid #ffb5d0;
+    }
+
+    .front::after{
+      content:'';
+      position:absolute;
+      bottom:0;
+      right:0;
+      border-right:160px solid #ffb5d0;
+      border-top:110px solid transparent;
+      border-bottom:110px solid #ffb5d0;
+    }
+
+    
+    .flap{
+      position:absolute;
+      inset:0;
+      transform-origin:top;
+      transition:1s ease;
+      z-index:6;
+    }
+
+    .flap::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      border-left:160px solid transparent;
+      border-right:160px solid transparent;
+      border-top:120px solid #ff8fbc;
+    }
+
+    
+    .open .flap{
+      transform:rotateX(180deg);
+      z-index:1;
+    }
+
+    .open .letter{
+      height:430px;
+      bottom:145px;
+    }
+
+    
+    .buttons{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      padding:12px 22px;
+      border-radius:999px;
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(10px);
+      color:#ff5f9e;
+      font-size:15px;
+      font-family:'Poppins',sans-serif;
+      cursor:pointer;
+      transition:.3s;
+
+      box-shadow:
+      0 8px 20px rgba(255,105,180,.18);
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .note{
+      margin-top:18px;
+      color:#ff8db7;
+      font-size:13px;
+    }
+
+    
+    .pop{
+      position:absolute;
+      pointer-events:none;
+      animation:pop 1.5s forwards ease-out;
+      z-index:999;
+    }
+
+    @keyframes pop{
+      0%{
+        transform:translateY(0) scale(.5);
+        opacity:1;
+      }
+
+      100%{
+        transform:
+        translateY(-220px)
+        translateX(var(--x))
+        scale(1.6);
+        opacity:0;
+      }
+    }
+
+    
+    @media(max-width:480px){
+
+      body{
+        padding:30px 0;
+      }
+
+      .title{
+        font-size:34px;
+      }
+
+      .envelope{
+        width:300px;
+        height:210px;
+      }
+
+      .back::before,
+      .flap::before{
+        border-left:150px solid transparent;
+        border-right:150px solid transparent;
+      }
+
+      .front::before{
+        border-left:150px solid #ffb5d0;
+      }
+
+      .front::after{
+        border-right:150px solid #ffb5d0;
+      }
+
+      .letter{
+        width:89%;
+        padding:24px 18px 90px;
+      }
+
+      .open .letter{
+        height:410px;
+        bottom:135px;
+      }
+
+      .envelope-wrapper{
+        min-height:650px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+ 
+  <audio id="bgMusic" autoplay loop>
+    <source src="musik-romantis.mp3" type="audio/mp3">
+  </audio>
+
+  
+  <div id="hearts"></div>
+
+  <div class="container">
+
+    <div class="title" id="typing"></div>
+
+    <div class="subtitle">
+      Buka surat ini yaa cantikkuu ✨
+    </div>
+
+    
+    <div class="envelope-wrapper">
+
+      <div class="envelope" id="envelope">
+
+        <div class="back"></div>
+
+        
+        <div class="letter">
+
+          <p>
+            haloo cantikkuu 💖
+          </p>
+
+          <p>
+            bagaimana hari ini kerjanya? pasti cape sekali yaa :c
+            tapi zizi mau say terima kasih karena ayy selalu kuat sampai sejauh ini.
+          </p>
+
+          <p>
+            Semoga semua hal baik datang ke ayy satu per satu.
+          </p>
+
+          <p>
+            Jangan capek jadi hebat yaa,
+            zizi mau selalu jadi support system terbaik buat kamu ayy 🤍
+          </p>
+
+          <p style="margin-top:18px;">
+            — dari zizi ✨
+          </p>
+
+        </div>
+
+        
+        <div class="front"></div>
+
+        
+        <div class="flap"></div>
+
+      </div>
+
+    </div>
+
+    
+    <div class="buttons">
+      <button id="toggleBtn">💌 tuh coba buka</button>
+      <button id="musicBtn">🎵 mute</button>
+    </div>
+
+    <div class="note">
+      Tekan amplop untuk membuka surat 💌
+    </div>
+
+  </div>
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const envelope = document.getElementById('envelope');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const musicBtn = document.getElementById('musicBtn');
+      const music = document.getElementById('bgMusic');
+
+      let opened = false;
+      let firstOpen = true;
+
+      
+      function toggleLetter(){
+
+        opened = !opened;
+
+        if(opened){
+
+          envelope.classList.add('open');
+
+          if(firstOpen){
+            createConfetti();
+            firstOpen = false;
+          }
+
+        }else{
+
+          envelope.classList.remove('open');
+
+        }
+      }
+
+      envelope.addEventListener('click', toggleLetter);
+      toggleBtn.addEventListener('click', toggleLetter);
+
+      
+      musicBtn.addEventListener('click', () => {
+
+        music.muted = !music.muted;
+
+        musicBtn.innerHTML =
+          music.muted
+          ? '🔇 unmute'
+          : '🎵 mute';
+
+      });
+
+      window.addEventListener('click', () => {
+        music.play().catch(()=>{});
+      });
+
+      
+      const text = "buat kayiin 💌";
+      const typing = document.getElementById('typing');
+
+      let i = 0;
+
+      function type(){
+
+        if(i < text.length){
+
+          typing.innerHTML += text.charAt(i);
+
+          i++;
+
+          setTimeout(type,90);
+
+        }
+      }
+
+      type();
+
+      
+      const hearts = document.getElementById('hearts');
+
+      function createHeart(){
+
+        const heart = document.createElement('div');
+
+        heart.classList.add('heart');
+
+        heart.innerHTML =
+          ['💖','💕','💗','🤍'][Math.floor(Math.random()*4)];
+
+        heart.style.left =
+          Math.random()*100 + 'vw';
+
+        heart.style.fontSize =
+          (14 + Math.random()*18) + 'px';
+
+        heart.style.animationDuration =
+          (6 + Math.random()*5) + 's';
+
+        hearts.appendChild(heart);
+
+        setTimeout(()=>{
+          heart.remove();
+        },11000);
+      }
+
+      setInterval(createHeart,350);
+
+      
+      function createConfetti(){
+
+        for(let i=0;i<28;i++){
+
+          const pop =
+            document.createElement('div');
+
+          pop.classList.add('pop');
+
+          pop.innerHTML =
+            ['💖','💕','✨','💗']
+            [Math.floor(Math.random()*4)];
+
+          pop.style.left = '50%';
+          pop.style.top = '50%';
+
+          pop.style.setProperty(
+            '--x',
+            (Math.random()*260-130)+'px'
+          );
+
+          document.body.appendChild(pop);
+
+          setTimeout(()=>{
+            pop.remove();
+          },1500);
+        }
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
